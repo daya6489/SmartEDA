@@ -32,9 +32,11 @@ ExpReport(
 
 \item{op_dir}{output path}
 
-\item{sc}{sample number of plots for categorical variable. User can decide how many number of plots to depict in html report.}
+\item{sc}{Number of eligible categorical variables to sample for each plotting
+section in the supplied report templates. \code{NULL} uses all eligible variables.}
 
-\item{sn}{sample number of plots for numerical variable. User can decide how many number of plots to depict in html report.}
+\item{sn}{Number of eligible numerical variables to sample for each plotting
+section in the supplied report templates. \code{NULL} uses all eligible variables.}
 
 \item{Rc}{reference category of target variable. If Target is categorical then Pclass value is mandatory and which should not be NULL}
 }
@@ -43,6 +45,12 @@ Create a exploratory data analysis report in HTML format
 }
 \details{
 The "ExpReport" function will generate a HTML report for any R data frames.
+For wide datasets, set \code{sn} and \code{sc} to reduce the amount of plotting.
+A section that shows pairwise scatterplots creates one plot per pair of sampled
+numerical variables. For example, \code{sn = 5} creates 10 scatterplots in that
+section. Use at least two numerical variables for a pairwise section and choose
+sample sizes within the number of eligible variables in each section. Summary
+tables still use the full dataset.
 }
 \note{
 If the markdown template is ready, you can use that template to generate the HTML report
@@ -64,6 +72,8 @@ ExpReport will generate three different types of HTML report based on the Target
  ExpReport(mtcars,Target="wt",label="car",theme="Default",op_file="Samp2.html")
  # Create report where no target variable defined
  ExpReport(mtcars,Target=NULL,label="car",theme=theme_foundation(),op_file="Samp3.html")
+ # Sample variables to shorten the plotting sections.
+ ExpReport(iris, op_file = "Sampled.html", sn = 3, sc = 1)
 }
 }
 \seealso{
