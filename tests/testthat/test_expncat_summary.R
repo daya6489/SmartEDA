@@ -25,3 +25,12 @@ test_that("test output object", {
   expect_true(is.data.frame(plotlst))
   expect_s3_class(plotlst, "SmartEDA")
 })
+
+test_that("weight is applied to cross tables", {
+  df <- data.frame(x = c("a", "a", "b", "b"), y = c("u", "v", "u", "v"),
+                   w = c(10, 1, 2, 5))
+  ct <- ExpCTable(df, Target = "y", weight = "w", nlim = 1, per = TRUE)
+  expect_equal(ct[["y:u"]], c(10, 2, 12, 83.33, 16.67, 100))
+  expect_equal(ct[["y:v"]], c(1, 5, 6, 16.67, 83.33, 100))
+  expect_equal(ct$TOTAL, c(11, 7, 18, 61.11, 38.89, 100))
+})
