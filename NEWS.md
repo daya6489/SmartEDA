@@ -1,3 +1,8 @@
+# SmartEDA (development version)
+## Bug Fixes
+* `ExpCTable()` now applies `weight` to the cross tables made when `Target` is set; it was ignored and the unweighted counts and percentages were returned
+
+
 # SmartEDA 0.3.10
 ## Bug Fixes
 * Removed the InformationValue package from Rd cross-references, which is used in ExpWoeTable, as it is no longer available on CRAN

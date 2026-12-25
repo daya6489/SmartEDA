@@ -156,11 +156,18 @@ ExpCTable <- function(data, Target = NULL, margin = 1, clim = 10, nlim = 10, rou
         WTable$CATEGORY <- c(levels(Xvar), "TOTAL")
         nr <- length(levels(Xvar));
         nc <- length(levels(Yvar))
-        tb <- table(Xvar, Yvar)
-        tby <- prop.table(table(Yvar));
-        tbx <- prop.table(table(Xvar))
-        tby1 <- prop.table(table(Yvar), 1) * 100;
-        tbx1 <- prop.table(table(Xvar), 1) * 100
+        if (is.null(weight)) {
+          tb <- table(Xvar, Yvar)
+        } else {
+          tb <- tapply(sm_9xy_1wt8, list(Xvar, Yvar), sum, na.rm = TRUE)
+          tb[is.na(tb)] <- 0
+        }
+        cnt_y <- margin.table(tb, 2)
+        cnt_x <- margin.table(tb, 1)
+        tby <- prop.table(cnt_y);
+        tbx <- prop.table(cnt_x)
+        tby1 <- prop.table(cnt_y, 1) * 100;
+        tbx1 <- prop.table(cnt_x, 1) * 100
 
         if (margin == 1){
                  tbl <- round(prop.table(tb, 2) * 100, r)
@@ -171,7 +178,8 @@ ExpCTable <- function(data, Target = NULL, margin = 1, clim = 10, nlim = 10, rou
                  yvarper <- round(tby * 100, r); xvarper <- tbx1
                  }
         WTable_p <- WTable
-        try(WTable[1 : nr, 3 : (nc + 2)] <- tb, silent = T)
+        cnt <- if (is.null(weight)) tb else round(tb, 0)
+        try(WTable[1 : nr, 3 : (nc + 2)] <- cnt, silent = T)
         try(WTable_p[1 : nr, 3 : (nc + 2)] <- tbl, silent = T)
         csum <- apply(WTable[1 : nr, 3 : (nc + 2)], 2, sum)
         WTable[nr + 1, 3 : (nc + 2)] <- csum
