@@ -77,7 +77,7 @@ ExpOutliers <- function(data, varlist = NULL, method = "boxplot", treatment = NU
         }
       outrows_lower <-paste(which(x < Lower_bound), collapse = ",")
       outrows_upper <-paste(which(x > Upper_bound), collapse = ",")
-      num_outlier <- length(x[x<Lower_bound | x>Upper_bound])
+      num_outlier <- sum(x < Lower_bound | x > Upper_bound, na.rm = TRUE)
       mean_b <- round(mean(x, na.rm = T), 2)
       mean_a <- round(mean(x[x >= Lower_bound & x <= Upper_bound], na.rm = T), 2)
       median_b <- median(x, na.rm = T)

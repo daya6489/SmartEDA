@@ -1,3 +1,8 @@
+# SmartEDA (development version)
+## Bug Fixes
+* `ExpOutliers()` no longer counts missing values as outliers in "Num of outliers", and so no longer adds treatment columns for variables that have missing values but no outliers
+
+
 # SmartEDA 0.3.10
 ## Bug Fixes
 * Removed the InformationValue package from Rd cross-references, which is used in ExpWoeTable, as it is no longer available on CRAN
